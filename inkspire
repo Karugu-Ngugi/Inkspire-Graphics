@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="stylesheet" href="style.css"
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inkspire Studios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Open+Sans&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Open Sans', sans-serif;
+      background-color: #fffdf6;
+      color: #333;
+    }
+    header {
+      background-color: #1a1a1a;
+      color: #f4f4f4;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 5px;
+    }
+    nav a {
+      color: #f4f4f4;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section {
+      padding: 50px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+    footer {
+      background-color: #222;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+    .highlight {
+      color: #cf7500;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="INKSPIRE STUDIO.png" alt="Inkspire Studios Logo" class="logo">
+    <h1>Inkspire Studios</h1>
+    <nav>
+      <a href="#mission">Our Mission</a>
+      <a href="#services">Services</a>
+      <a href="#work">Portfolio</a>
+      <a href="#connect">Contact</a>
+    </nav>
+  </header>
+
+  <section id="mission">
+    <h2>Our Mission</h2>
+    <p>At <span class="highlight">Inkspire Studios</span>, we believe in turning thoughts into timeless visuals. Through faith-driven storytelling and design, we inspire transformation—one soul, one project at a time.</p>
+  </section>
+
+  <section id="services">
+    <h2>What We Offer</h2>
+    <ul>
+      <li><strong>Graphic Design</strong> – Logos, brochures, social media kits, and brand identities</li>
+      <li><strong>Video Editing</strong> – Promotional clips, reels, and heartfelt stories</li>
+      <li><strong>Photography</strong> – Capturing emotion, culture, and beauty in still frames</li>
+      <li><strong>Email Campaigns</strong> – Spirit-led promotional templates and outreach strategies</li>
+    </ul>
+  </section>
+
+  <section id="work">
+    <h2>Portfolio</h2>
+    <p>Browse our recent creations—from inspirational birthday messages to brand launches infused with purpose.</p>
+    <!-- You can integrate image galleries or sample thumbnails here -->
+  </section>
+
+  <section id="connect">
+    <h2>Get In Touch</h2>
+    <p>Interested in collaborating? Reach out to us at <a href="mailto:contact@inkspire.co.ke">contact@inkspire.co.ke</a> or follow us on Instagram: <strong>@inkspirestudios</strong></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Inkspire Studios | Designed with heart in Kenya</p>
+  </footer>
+
+</body><script src="script.js"></script>
+</html>
+// Fade in sections on scroll
+document.addEventListener("DOMContentLoaded", () => {
+  const sections = document.querySelectorAll("section");
+
+  const fadeIn = () => {
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) {
+        sec.style.opacity = 1;
+        sec.style.transform = "translateY(0)";
+      }
+    });
+  };
+
+  // Initial styling
+  sections.forEach(sec => {
+    sec.style.opacity = 0;
+    sec.style.transform = "translateY(40px)";
+    sec.style.transition = "all 0.6s ease-out";
+  });
+
+  window.addEventListener("scroll", fadeIn);
+  fadeIn(); // run once on load
+});
+
+// Highlight nav based on section in view
+const navLinks = document.querySelectorAll("nav a");
+window.addEventListener("scroll", () => {
+  let current = "";
+
+  document.querySelectorAll("section").forEach(sec => {
+    const top = window.scrollY;
+    const offset = sec.offsetTop - 100;
+    const height = sec.offsetHeight;
+
+    if (top >= offset && top < offset + height) {
+      current = sec.getAttribute("id");
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.remove("active");
+    if (link.getAttribute("href").includes(current)) {
+      link.classList.add("active");
+    }
+  });
+});
+/* General Reset and Typography */
+body {
+  margin: 0;
+  font-family: 'Open Sans', sans-serif;
+  background-color: #fffdf6;
+  color: #333;
+}
+
+/* Header Styling */
+header {
+  background-color: #1a1a1a;
+  color: #f4f4f4;
+  padding: 40px 20px;
+  text-align: center;
+}
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin-bottom: 5px;
+}
+nav a {
+  color: #f4f4f4;
+  margin: 0 12px;
+  text-decoration: none;
+  font-weight: bold;
+}
+nav a:hover {
+  color: #cf7500;
+  transition: color 0.3s ease;
+}
+
+/* Section Layout */
+section {
+  padding: 50px 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  color: #1a1a1a;
+}
+
+/* Highlight Class */
+.highlight {
+  color: #cf7500;
+  font-weight: bold;
+}
+
+/* Footer Styling */
+footer {
+  background-color: #222;
+  color: #aaa;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+}
+
+/* Responsive Enhancements */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2rem;
+  }
+  nav a {
+    display: block;
+    margin: 10px 0;
+  }
+  section {
+    padding: 30px 15px;
+  }
+}
+nav a.active {
+  color: #cf7500;
+  border-bottom: 2px solid #cf7500;
+  padding-bottom: 4px;
+  transition: all 0.3s ease;
+}
+nav a.active {
+  color: #cf7500;
+  border-bottom: 2px solid #cf7500;
+  padding-bottom: 4px;
+  transition: all 0.3s ease;
+}
+.logo {
+  height: 120px;
+  width: auto;
+  margin-right: 100px;
+  vertical-align: MIDDLE;
+}
